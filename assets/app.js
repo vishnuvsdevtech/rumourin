@@ -148,6 +148,18 @@
       </div>
     </div>`).join('');
 
+  /* ---- mobile tab bar ---- */
+  document.querySelectorAll('.tabbar button').forEach((b) => b.onclick = () => {
+    const tab = b.dataset.tab;
+    if (tab === 'post') { $('#modal').hidden = false; $('#postText').focus(); return; }
+    document.querySelectorAll('.tabbar button').forEach((x) => x.classList.toggle('on', x === b));
+    const target = { home: 0, network: '.col-left .people', alerts: '.col-left .analytics', me: '.col-left .me' }[tab];
+    if (tab === 'me') { openProfile('priya'); return; }
+    if (tab === 'home') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    const el = document.querySelector(target);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
   render();
   document.documentElement.dataset.ready = '1';
 })();

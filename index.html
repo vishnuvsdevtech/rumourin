@@ -32,6 +32,13 @@
   </div>
 </header>
 
+<!-- mobile only: the compact identity strip the LinkedIn app puts above the composer -->
+<div class="m-strip" aria-hidden="false">
+  <div class="me-avatar sm">PM</div>
+  <div class="m-strip-txt"><b>Priya Menon</b><span>Tier 1 · Witness · 61% credible</span></div>
+  <span class="m-open">Open to gossip</span>
+</div>
+
 <main class="wrap">
   <aside class="col-left">
     <section class="card me">
@@ -165,6 +172,15 @@
     <div id="profileBody"></div>
   </div>
 </div>
+
+<!-- mobile tab bar, mirroring the app's five destinations -->
+<nav class="tabbar" aria-label="Primary">
+  <button data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Home</span></button>
+  <button data-tab="network"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/></svg><span>Network</span></button>
+  <button data-tab="post" class="tab-post" aria-label="Start a rumour"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button data-tab="alerts"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Alerts</span></button>
+  <button data-tab="me"><div class="tab-av">PM</div><span>Profile</span></button>
+</nav>
 
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
