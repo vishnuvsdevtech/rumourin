@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>RumourIn — the professional gossip network</title>
+<meta name="description" content="A satire: LinkedIn's tone, applied to office gossip. Post rumours, rate their source tier, and congratulate people for not leaving.">
+<meta name="theme-color" content="#0A66C2">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="satire-bar" role="note">
+  <b>SATIRE</b> · every person, company and rumour here is fictional. Please do not gossip about real colleagues — that is what group chats are for.
+</div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#"><span class="mark">R</span><span class="word">Rumour<b>In</b></span></a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <input placeholder="Search rumours, people, cafeterias" aria-label="Search">
+    </label>
+    <nav class="icons">
+      <button class="ico on" title="Home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Home</span></button>
+      <button class="ico" title="My network"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/></svg><span>Network</span></button>
+      <button class="ico" title="Tea"><svg viewBox="0 0 24 24"><path d="M4 9h12v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"/><path d="M16 10h2.5a2.5 2.5 0 0 1 0 5H16"/></svg><span>Tea</span></button>
+      <button class="ico" title="Alerts"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Alerts</span></button>
+      <button class="ico premium-btn" id="premiumBtn" title="Try Premium"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9L6.6 19.6l1.2-6L3.3 9.4l6.1-.8L12 3Z"/></svg><span>Premium</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <aside class="col-left">
+    <section class="card me">
+      <div class="me-cover"></div>
+      <div class="me-body">
+        <div class="me-avatar">PM</div>
+        <h1>Priya Menon</h1>
+        <p class="me-head">Senior Resource Utilisation Analyst · Ex-TCS</p>
+        <p class="me-loc">Kochi, Kerala · <span class="link">Contact info</span></p>
+        <div class="open-to">
+          <p><b>Open to gossip</b></p>
+          <p class="open-sub">Pantry · Lifts · Parking lot · All-hands</p>
+        </div>
+        <div class="me-stats">
+          <div><span>Sources</span><b>47</b></div>
+          <div><span>Spilled</span><b>312</b></div>
+          <div><span>Credibility</span><b>61%</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-h">Your rumour analytics</h2>
+      <ul class="analytics">
+        <li><b>2,140</b><span>saw your last rumour</span></li>
+        <li><b>418</b><span>screenshotted it (you cannot see who)</span></li>
+        <li><b>9</b><span>people searched your name today</span></li>
+      </ul>
+      <button class="ghost" id="analyticsBtn">See who screenshotted →</button>
+    </section>
+
+    <section class="card">
+      <h2 class="card-h">People you may be avoiding</h2>
+      <div id="peopleList" class="people"></div>
+    </section>
+  </aside>
+
+  <section class="col-feed">
+    <section class="card composer">
+      <div class="composer-top">
+        <div class="me-avatar sm">PM</div>
+        <button class="composer-fake" id="openComposer">Start a rumour…</button>
+      </div>
+      <div class="composer-actions">
+        <button data-kind="photo">Photo of a whiteboard</button>
+        <button data-kind="video">Video of nothing</button>
+        <button data-kind="event">Postponed event</button>
+        <button data-kind="article">Think-piece</button>
+      </div>
+    </section>
+
+    <div id="feed"></div>
+    <p class="feed-end">You're all caught up. Everything else is unverified.</p>
+  </section>
+
+  <aside class="col-right">
+    <section class="card">
+      <h2 class="card-h">RumourIn News <span class="dot-live">live</span></h2>
+      <ol class="news" id="news"></ol>
+      <button class="ghost" onclick="document.getElementById('premiumBtn').click()">Read all 3 · Premium</button>
+    </section>
+    <section class="card">
+      <h2 class="card-h">Today's most forwarded</h2>
+      <div class="forward">
+        <p class="forward-q">"The coffee machine knows."</p>
+        <p class="forward-meta">4,102 forwards · 0 confirmations</p>
+      </div>
+    </section>
+    <footer class="foot-links">
+      <a href="#">About</a><a href="#">Accessibility</a><a href="#">Help Centre</a>
+      <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Not advice</a>
+      <p>RumourIn © 2026 · A parody. Not affiliated with LinkedIn.</p>
+    </footer>
+  </aside>
+</main>
+
+<!-- composer modal -->
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="sheet-top">
+      <h2 id="mTitle">Start a rumour</h2>
+      <button class="x" id="closeModal" aria-label="Close">✕</button>
+    </div>
+    <div class="who"><div class="me-avatar sm">PM</div><div><b>Priya Menon</b><span>Posting to: Anyone · Everyone · All groups</span></div></div>
+    <textarea id="postText" rows="4" placeholder="I'm humbled and thrilled to announce that…"></textarea>
+    <div class="row">
+      <label class="field">Type
+        <select id="postBadge">
+          <option value="unverified">Rumour · Unverified</option>
+          <option value="confirmed">Confirmed · 2 sources</option>
+          <option value="baseless">Baseless speculation</option>
+        </select>
+      </label>
+      <label class="field">Source tier
+        <select id="postTier">
+          <option>Overheard in the pantry</option>
+          <option>A friend of a friend</option>
+          <option>WhatsApp forward</option>
+          <option>I made it up (Tier 4)</option>
+        </select>
+      </label>
+    </div>
+    <p class="fine">By posting you agree that this is fictional and that you will deny saying it.</p>
+    <button class="primary" id="publish">Post</button>
+  </div>
+</div>
+
+<!-- premium modal -->
+<div class="modal" id="paywall" hidden>
+  <div class="sheet pay" role="dialog" aria-modal="true">
+    <button class="x" id="closePay" aria-label="Close">✕</button>
+    <div class="crown">★</div>
+    <h2>RumourIn Premium</h2>
+    <p class="pay-tag">See who screenshotted your post.</p>
+    <ul class="pay-list">
+      <li>✓ Who viewed your profile <b>9 times</b></li>
+      <li>✓ Full chain of custody for every rumour</li>
+      <li>✓ "In the know" badge on your profile</li>
+      <li>✓ Unlimited forwards to family groups</li>
+    </ul>
+    <p class="pay-price">₹499/month · first month free · cancel never</p>
+    <button class="primary gold" id="payBtn">Start free month</button>
+    <p class="fine" id="payNote">Actually free. Nothing is charged. There is no product.</p>
+  </div>
+</div>
+
+<!-- profile modal -->
+<div class="modal" id="profile" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <button class="x" id="closeProfile" aria-label="Close">✕</button>
+    <div id="profileBody"></div>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
