@@ -277,3 +277,12 @@ textarea:focus{border-color:var(--blue)}
 /* native-app feel: the scrollers scroll, but show no bar */
 .reacts::-webkit-scrollbar,.composer-actions::-webkit-scrollbar{display:none}
 .reacts,.composer-actions{scrollbar-width:none;-ms-overflow-style:none}
+
+/* narrow phones: three reactions fit without a scroll hint, and the composer
+   actions shrink to one row the way the app's do */
+@media (max-width:430px){
+  .react[data-congrats]{display:none}
+  .react{font-size:12.5px;padding:8px 10px}
+  .composer-actions button{font-size:11.5px;padding:10px 7px}
+  .composer-actions{gap:2px;justify-content:space-between;overflow:visible;flex-wrap:nowrap}
+}
